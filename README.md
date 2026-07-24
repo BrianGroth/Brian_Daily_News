@@ -1,4 +1,5 @@
 # Brian Daily
+https://briangroth.github.io/Brian_Daily_News/
 
 A daily summary about topics that Brian Groth is interested in, presented as a mobile-first static newspaper for London events, AI and technology news.
 
