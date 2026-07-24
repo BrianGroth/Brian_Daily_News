@@ -1,2 +1,13 @@
-# MyDailyBrief
-A daily summary about topics that Brian Groth is interested in.  
+# Brian Daily
+
+A daily summary about topics that Brian Groth is interested in, presented as a mobile-first static newspaper for London events, AI and technology news.
+
+Open `index.html` directly, or serve the folder with any static web server.
+
+The issue archive is held in the `issues` object near the bottom of `index.html`. On the next update:
+
+1. Move `yesterday` into `day-before`.
+2. Move `today` into `yesterday`.
+3. Replace `today` with the new five-story briefing.
+
+The date navigation, responsive layout and accessible tab behaviour require no build step.
