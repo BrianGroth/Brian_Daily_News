@@ -45,6 +45,7 @@ Before writing Today:
 
 When rolling the archive forward:
 
+0. First compare the current London date with the date already stored in `today`. If they match, this is a same-day rerun: update or replace `today` in place and leave `yesterday` and `day-before` completely unchanged. Never create two adjacent issues with the same date.
 1. Remove the old `day-before` issue.
 2. Move `yesterday` to `day-before` unchanged.
 3. Move `today` to `yesterday` unchanged.
