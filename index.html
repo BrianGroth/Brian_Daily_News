@@ -128,7 +128,8 @@
 
     .date-tab:focus-visible,
     .source-link:focus-visible,
-    .morning-link:focus-visible {
+    .morning-link:focus-visible,
+    .morning-status-link:focus-visible {
       outline: 3px solid color-mix(in srgb, var(--accent) 34%, transparent);
       outline-offset: -3px;
     }
@@ -190,6 +191,10 @@
     .service-check {
       color: var(--accent);
       font-weight: 700;
+    }
+
+    .morning-status-link {
+      text-underline-offset: 3px;
     }
 
     .morning-sources {
@@ -600,12 +605,11 @@
           rain: "Rain late · 20%",
           pollen: "Very high pollen",
           transit: [
-            ["Northern", "Good service", "good"],
-            ["Overground", "Check live", "check"]
+            ["Northern", "Good service", "good", "https://tfl.gov.uk/tube-dlr-overground/status/"],
+            ["Overground", "Check live", "check", "https://tfl.gov.uk/tube-dlr-overground/status/"]
           ],
           sources: [
-            ["Met Office", "https://weather.metoffice.gov.uk/forecast/gcpvj0v07"],
-            ["TfL", "https://tfl.gov.uk/tube-dlr-overground/status/"]
+            ["Met Office", "https://weather.metoffice.gov.uk/forecast/gcpvj0v07"]
           ]
         },
         stories: [
@@ -824,10 +828,10 @@
       const facts = [morning.mode, morning.temperature, morning.rain, morning.pollen]
         .map(fact => `<div class="morning-fact">${escapeHtml(fact)}</div>`)
         .join("");
-      const transit = morning.transit.map(([line, status, tone]) => `
+      const transit = morning.transit.map(([line, status, tone, url]) => `
         <div class="morning-transit">
           <span>${escapeHtml(line)}</span>
-          <span class="service-${escapeHtml(tone)}">${escapeHtml(status)}</span>
+          <a class="morning-status-link service-${escapeHtml(tone)}" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(status)}</a>
         </div>
       `).join("");
       const sources = morning.sources.map(([name, url]) =>

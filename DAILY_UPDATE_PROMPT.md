@@ -18,7 +18,8 @@ Before the five stories, update the compact **Your Morning** strip with:
 - London's high and low temperature.
 - The most decision-relevant rain window.
 - Pollen or air-quality information when notable.
-- Current Northern line and London Overground status, with links to the Met Office and TfL.
+- Current Northern line and London Overground status. Make each status value itself a link to `https://tfl.gov.uk/tube-dlr-overground/status/`.
+- Keep the Met Office source link for the weather data, but do not add a separate TfL source link beneath the transport rows.
 
 For every story:
 
