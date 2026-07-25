@@ -17,7 +17,7 @@ function normaliseName(name) {
 
 // Later sources only fill gaps, so the order the app fetches in decides which
 // description wins. OSM first: an inscription beats a generic Wikidata blurb.
-const SOURCE_RANK = { osm: 0, wikipedia: 1, nhle: 2 };
+const SOURCE_RANK = { osm: 0, citylondon: 1, wikipedia: 2, nhle: 3 };
 
 function preferred(a, b) {
   return (SOURCE_RANK[a.source] ?? 9) <= (SOURCE_RANK[b.source] ?? 9) ? a : b;

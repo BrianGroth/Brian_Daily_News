@@ -24,7 +24,7 @@ It is built for walking around London. The defining use case is turning a corner
 
 - Not a trip planner, guide-book, or social product. No accounts, no saved lists, no reviews.
 - Not turn-by-turn navigation. The map shows what is around you; walking directions are handed off to Google Maps.
-- Not global-first. It works anywhere OSM and Wikipedia have coverage, but London is the design target and one data source (Historic England) is England-only by nature.
+- Not global-first. It works anywhere OSM and Wikipedia have coverage, but London is the design target and two sources are specifically English or London-wide.
 
 ---
 
@@ -43,7 +43,8 @@ Design consequences: dark mode is not a nicety, touch targets are ≥40 px, dist
 
 ## 3. Data sources
 
-All four are free, keyless, CORS-enabled, and queried directly from the browser. There is no backend.
+All discovery sources are free, keyless, CORS-enabled, and queried directly
+from the browser. There is no backend.
 
 ### 3.1 OpenStreetMap via Overpass API — *primary*
 
@@ -64,7 +65,7 @@ Tags consumed:
 | `subject:wikidata` | The **person** commemorated — used for portrait, biography, and article link. |
 | `wikidata` | The plaque or building itself, when present. |
 | `erected_by`, `scheme` | Attribution line ("English Heritage", "City of Westminster Green Plaques"). |
-| `openplaques:id` | Cross-reference to openplaques.org, retained for future enrichment. |
+| `openplaques:id` | Adds a direct OpenPlaques detail link to the card. |
 
 ### 3.2 Wikipedia GeoSearch — *complementary*
 
@@ -98,13 +99,32 @@ Two implementation notes:
 
 Central London runs to hundreds of Grade II listings per square kilometre, so this category is **off by default** — it would otherwise bury the plaques.
 
-### 3.5 Considered and not used
+### 3.5 City of London heritage and Hampstead Heath postcards
+
+`GET https://www.mapping.cityoflondon.gov.uk/arcgis/rest/services/INSPIRE/MapServer/{layer}/query`
+
+The Corporation's public live map adds locally curated heritage buildings,
+bridges, landscapes, monuments, statuary and City blue plaques around EC2N.
+Its Historic Postcard
+Locations layer is especially valuable around NW3: it places views from the
+Hampstead Heath Historic Postcard Project at the location they depict.
+
+These records receive their own **Historic views** filter and link back to the
+official project or City interactive-map directory.
+
+### 3.6 Supplemental detail source
+
+[OpenPlaques](https://openplaques.org/) is not queried as a discovery API.
+Where OSM already supplies an `openplaques:id`, the card links directly to the
+corresponding OpenPlaques record for plaque-specific detail and imagery.
+
+### 3.7 Considered and not used
 
 | Source | Why not |
 |---|---|
-| **Open Plaques** | The canonical plaque database, but OSM already cross-references it via `openplaques:id` and carries the same inscriptions. Kept as a future enrichment path; its API did not respond during evaluation. |
 | **London Remembers** | Broader plaque coverage than Open Plaques, but no public API. |
-| **Layers of London** | Historical map overlays; a possible future basemap layer, not evaluated. |
+| **Layers of London** | Valuable historical map overlays, but no stable keyless nearby-POI API was found for the static client. |
+| **GLA Cultural Infrastructure Map** | Excellent London-wide cultural inventory. The current 2025 release is downloadable; its older live ArcGIS service did not expose a dependable JSON endpoint for this static app. |
 | **Wikidata SPARQL geo-search** | Would work, but WDQS rate-limits aggressively and deprioritises callers without a descriptive `User-Agent`, which a browser cannot set. |
 
 ---
@@ -133,12 +153,13 @@ js/
     overpass.js       OpenStreetMap (3-mirror fallback chain)
     wikipedia.js      Wikipedia GeoSearch
     historicengland.js  NHLE listed buildings
+    cityoflondon.js   City heritage + Hampstead Heath historic views
   enrich/
     wikidata.js       Batched id -> description/image/link
   ui/
     render.js         Card and filter-chip rendering
     status.js         Sole owner of the status region
-    map.js            Leaflet wrapper: pins, popups, user position, recentre
+    map.js            Leaflet wrapper: pins, selection, panning, user position
 
 test/                 node --test, no dependencies
 ```
@@ -151,7 +172,7 @@ watchPosition (high accuracy)
         ├─ moved > 150 m ?  ── no ──▶ re-rank + re-plot only, zero network
         │                yes
         ▼
-  loadPOIs(): each of [Overpass, Wikipedia, Historic England] fetched
+  loadPOIs(): each of [Overpass, Wikipedia, Historic England, City of London]
   independently, rendered the instant it lands — NOT awaited as a set
         │   each wrapped in a localStorage tile cache
         ▼
@@ -297,7 +318,10 @@ Also added: a third Overpass mirror (`overpass.private.coffee`) to the fallback 
 
 ## 9. Testing
 
-`npm test` — 19 tests, `node --test`, no dependencies. Covers the pure layer: geodesics, formatting, cache tiling, OSM element mapping, category assignment, cross-source merging, and a regression test pinning **sort-before-truncate**.
+`npm test` — 23 tests, `node --test`, no dependencies. Covers the pure layer:
+geodesics, formatting, cache tiling, OSM and City of London element mapping,
+category assignment, cross-source merging, and a regression test pinning
+**sort-before-truncate**.
 
 Two bugs were caught by these tests during development, one of them real: name normalisation split `St Anne's` into `st anne s`, which would have stopped OSM and Historic England records for the same church ever merging.
 
@@ -318,7 +342,7 @@ Not covered: network layers and DOM rendering, both exercised manually in-browse
 
 ## 11. Possible next steps
 
-1. Open Plaques enrichment via the `openplaques:id` already in hand — photographs of the plaques themselves.
+1. OpenPlaques image enrichment via the `openplaques:id`; detail links are already live.
 2. `DeviceOrientation` compass arrow, so the bearing points as you turn, on both the card and the map's user marker.
 3. A "seen it" list in IndexedDB, to fade out places already visited.
 4. Historic Environment Scotland / Cadw for coverage beyond England.

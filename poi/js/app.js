@@ -10,10 +10,19 @@ import { CATEGORIES } from './lib/categories.js';
 import { fetchOverpassPOIs } from './sources/overpass.js';
 import { fetchWikipediaPOIs } from './sources/wikipedia.js';
 import { fetchListedBuildings } from './sources/historicengland.js';
+import { fetchCityOfLondonPOIs } from './sources/cityoflondon.js';
 import { enrichWithWikidata } from './enrich/wikidata.js';
 import { renderPOIs, renderFilters } from './ui/render.js';
 import { setStatus, clearStatus } from './ui/status.js';
-import { initMap, setUserPosition, setMarkers, focusPOI, recentre, invalidateSize } from './ui/map.js';
+import {
+  initMap,
+  setUserPosition,
+  setMarkers,
+  focusPOI,
+  recentre,
+  onMapMoved,
+  invalidateSize,
+} from './ui/map.js';
 
 const dom = {
   map: document.getElementById('map'),
@@ -22,6 +31,7 @@ const dom = {
   more: document.getElementById('more'),
   refresh: document.getElementById('refresh'),
   recentre: document.getElementById('recentre'),
+  searchArea: document.getElementById('search-area'),
   location: document.getElementById('location'),
   summary: document.getElementById('summary'),
 };
@@ -29,6 +39,8 @@ const dom = {
 const state = {
   coords: null,
   accuracy: null,
+  browseCoords: null,
+  pendingMapCenter: null,
   fetchOrigin: null,
   bySource: new Map(),   // source name -> POI[]  (kept separate so each can land alone)
   pois: [],              // merged view of everything that has landed so far
@@ -44,6 +56,7 @@ const SOURCES = [
   { name: 'OpenStreetMap', fetch: fetchOverpassPOIs },
   { name: 'Wikipedia', fetch: fetchWikipediaPOIs },
   { name: 'Historic England', fetch: fetchListedBuildings },
+  { name: 'City of London heritage', fetch: fetchCityOfLondonPOIs },
 ];
 
 // --- data ---------------------------------------------------------------
@@ -127,7 +140,9 @@ function updateProgressStatus() {
  * re-querying any source.
  */
 function ranked() {
-  const { lat, lon } = state.coords;
+  const origin = activeOrigin();
+  if (!origin) return [];
+  const { lat, lon } = origin;
   return state.pois
     .map((poi) => ({
       ...poi,
@@ -152,7 +167,7 @@ const matchesFilter = (poi) => (poi.categories ?? []).some((c) => state.enabled.
 // --- rendering ----------------------------------------------------------
 
 function render() {
-  if (!state.coords) return;
+  if (!activeOrigin()) return;
 
   const all = ranked();
   const matching = all.filter(matchesFilter);
@@ -220,14 +235,26 @@ function describeFix() {
   return `Within ${formatDistance(SEARCH_RADIUS_METERS)} · accuracy ±${accuracy} m${note}`;
 }
 
+function activeOrigin() {
+  return state.browseCoords ?? state.coords ?? state.fetchOrigin;
+}
+
+function describeBrowse() {
+  return `Exploring map centre · within ${formatDistance(SEARCH_RADIUS_METERS)}`;
+}
+
 function onPosition(position) {
   const { latitude: lat, longitude: lon, accuracy } = position.coords;
   const previous = state.coords;
   state.coords = { lat, lon };
   state.accuracy = accuracy;
-  dom.location.textContent = describeFix();
   setUserPosition(lat, lon, accuracy);
 
+  // A deliberate map search is sticky. GPS continues to move the blue dot,
+  // but it does not yank the results back to the user's position.
+  if (state.browseCoords) return;
+
+  dom.location.textContent = describeFix();
   const moved = state.fetchOrigin
     ? distanceMeters(state.fetchOrigin.lat, state.fetchOrigin.lon, lat, lon)
     : Infinity;
@@ -277,10 +304,37 @@ dom.more.addEventListener('click', () => {
 });
 
 dom.refresh.addEventListener('click', () => {
-  if (state.coords) loadPOIs(state.coords.lat, state.coords.lon);
+  const origin = activeOrigin();
+  if (origin) loadPOIs(origin.lat, origin.lon);
 });
 
-dom.recentre.addEventListener('click', recentre);
+dom.searchArea.addEventListener('click', () => {
+  if (!state.pendingMapCenter) return;
+  state.browseCoords = { ...state.pendingMapCenter };
+  dom.searchArea.hidden = true;
+  dom.location.textContent = describeBrowse();
+  loadPOIs(state.browseCoords.lat, state.browseCoords.lon);
+});
+
+dom.recentre.addEventListener('click', () => {
+  if (!state.coords) return;
+  state.browseCoords = null;
+  state.pendingMapCenter = { ...state.coords };
+  dom.searchArea.hidden = true;
+  dom.location.textContent = describeFix();
+  loadPOIs(state.coords.lat, state.coords.lon);
+  recentre();
+});
+
+onMapMoved((centre) => {
+  state.pendingMapCenter = centre;
+  const origin = activeOrigin();
+  // If location permission is unavailable, the map is still useful: any pan
+  // offers an explicit area search from the visible centre.
+  dom.searchArea.hidden = origin
+    ? distanceMeters(origin.lat, origin.lon, centre.lat, centre.lon) <= REFETCH_DISTANCE_METERS
+    : false;
+});
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

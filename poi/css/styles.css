@@ -173,6 +173,7 @@ body {
 }
 
 .poi-pin--plaque   { --pin: #1f6fd0; }
+.poi-pin--postcard { --pin: #c12026; }
 .poi-pin--historic { --pin: #8a5a2b; }
 .poi-pin--museum   { --pin: #7b3fa0; }
 .poi-pin--article  { --pin: #0f7b6c; }

@@ -17,9 +17,10 @@ let userMarker = null;
 let accuracyCircle = null;
 let markerLayer = null;
 let hasCentred = false;
+let moveHandler = null;
 
 const KNOWN_CATEGORIES = new Set(
-  ['plaque', 'historic', 'museum', 'article', 'green', 'worship', 'listed']);
+  ['plaque', 'postcard', 'historic', 'museum', 'article', 'green', 'worship', 'listed']);
 
 /**
  * Pin colour comes from a per-category CSS class rather than an inline style
@@ -75,6 +76,11 @@ export function initMap(container) {
   L().control.scale({ metric: true, imperial: true, position: 'bottomleft' }).addTo(map);
 
   markerLayer = L().layerGroup().addTo(map);
+  map.on('moveend', () => {
+    if (!moveHandler) return;
+    const centre = map.getCenter();
+    moveHandler({ lat: centre.lat, lon: centre.lng });
+  });
 
   container._nearbyMap = map;
   container._nearbyMarkerLayer = markerLayer;
@@ -202,6 +208,11 @@ export function focusPOI(poi) {
 /** Re-centres on the user; wired to the "recentre" button. */
 export function recentre() {
   if (map && userMarker) map.setView(userMarker.getLatLng(), 16, { animate: true });
+}
+
+/** Announces a completed pan/zoom so the app can offer a fresh area search. */
+export function onMapMoved(handler) {
+  moveHandler = handler;
 }
 
 /** Leaflet needs telling when its container changes size. */
