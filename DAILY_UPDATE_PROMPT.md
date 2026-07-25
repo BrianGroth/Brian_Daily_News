@@ -22,7 +22,7 @@ Before the five stories, update the compact **Your Morning** strip with:
 - Show London's high and low temperature and link the temperature text itself directly to the relevant Met Office forecast URL.
 - The most decision-relevant rain window.
 - Pollen or air-quality information when notable.
-- Current Northern line and London Overground status. Make each status value itself a link to `https://tfl.gov.uk/tube-dlr-overground/status/`.
+- Current Northern line and London Overground status. Query current TfL data and show the actual named service condition for each, such as `Good service`, `Minor delays`, `Severe delays`, `Part suspended` or `Suspended`. Never use a placeholder such as `Check live`. Make each status value itself a link to `https://tfl.gov.uk/tube-dlr-overground/status/`.
 - Do not show separate `Met Office` text or a separate Met Office source link; the linked temperature is the only weather-source link.
 - Do not add a separate TfL source link beneath the transport rows.
 
