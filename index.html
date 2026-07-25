@@ -571,7 +571,7 @@
 
     <footer class="site-footer">
       <nav class="site-footer-nav" aria-label="About Brian Daily">
-        <a class="site-footer-link" href="about.html">About Brian News</a>
+        <a class="site-footer-link" href="about.html">About Brian Daily</a>
         <a class="site-footer-link" href="resources.html">List of Resources</a>
       </nav>
     </footer>
@@ -672,7 +672,7 @@
         footer: "Saturday 25 July 2026",
         morning: {
           mode: "Nearby POI",
-          modeUrl: "https://briangroth.github.io/POI/",
+          modeUrl: "poi/",
           temperature: "28° / 17°",
           weatherUrl: "https://weather.metoffice.gov.uk/forecast/gcpvj0v07",
           rain: "Dry all day · <5%",
@@ -904,11 +904,16 @@
         [morning.rain],
         [morning.pollen]
       ]
-        .map(([fact, url]) => `<div class="morning-fact">${
-          url
-            ? `<a class="morning-fact-link" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(fact)}</a>`
-            : escapeHtml(fact)
-        }</div>`)
+        .map(([fact, url]) => {
+          const externalAttributes = /^https?:\/\//i.test(url || "")
+            ? ' target="_blank" rel="noopener noreferrer"'
+            : "";
+          return `<div class="morning-fact">${
+            url
+              ? `<a class="morning-fact-link" href="${url}"${externalAttributes}>${escapeHtml(fact)}</a>`
+              : escapeHtml(fact)
+          }</div>`;
+        })
         .join("");
       const transit = morning.transit.map(([line, status, tone, url]) => `
         <div class="morning-transit">

@@ -37,7 +37,7 @@ Before publishing:
 
 Before the five stories, update the compact **Your Morning** strip with:
 
-- Show `Nearby POI` as the first fact and link that text directly to `https://briangroth.github.io/POI/`.
+- Show `Nearby POI` as the first fact and link that text directly to the integrated `poi/` page within Brian Daily.
 - Show London's high and low temperature and link the temperature text itself directly to the relevant Met Office forecast URL.
 - The most decision-relevant rain window.
 - Pollen or air-quality information when notable.
