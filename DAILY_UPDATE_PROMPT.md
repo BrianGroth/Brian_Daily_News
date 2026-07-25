@@ -120,3 +120,29 @@ Do not publish until all are true:
 - The homepage footer links to `about.html` and `resources.html`, and both pages retain a working back-to-home link.
 - Dates, opening times, travel status and availability are checked against current sources.
 - Headlines remain concise and the executive briefs remain comfortable to read at the existing 18–20px body size.
+
+## Append-only resource audit
+
+Treat `resources.html` as cumulative production data, not as a page that is regenerated from only the current issue.
+
+1. Record the existing normalized `data-domain` values before making changes.
+2. Build the final set of normalized hostnames from every source URL in Today.
+3. Add a resource card only for a Today hostname that is absent from the existing set. Preserve all existing cards, descriptions, sections and statuses.
+4. Never reactivate, cite or search a `data-status="do-not-use"` resource.
+5. After editing, verify that every Today hostname appears exactly once, no normalized hostname is duplicated, the displayed source count agrees with the resource cards, and the page still links back to the homepage.
+6. Include the newly added hostnames, or explicitly state `none`, in the automation memory and completion report.
+
+## Reliable daily publication protocol
+
+The run is not complete when the files are merely edited. It is complete only after the new edition is on `origin/main` and the public GitHub Pages site has been verified.
+
+1. Start in the configured `Brian_Daily_News` checkout on `main`. Fetch `origin`, confirm the remote is `BrianGroth/Brian_Daily_News`, and synchronize with `origin/main` using a non-destructive fast-forward. Never force-push or discard unrelated local work.
+2. Use the Europe/London date. Apply the archive rotation no more than once; a same-day rerun updates Today in place.
+3. Inspect the final diff and run `git diff --check` plus the available static-page or browser smoke checks. Verify all three tabs, Today as the default, `about.html`, `resources.html`, action links, images and the mobile layout.
+4. Commit only the intended daily-edition and resource-directory changes with a date-specific message.
+5. Push the finished commit directly to `origin/main` without force. Confirm that local `HEAD` and `origin/main` resolve to the same commit SHA.
+6. Monitor the GitHub Pages deployment triggered by that commit until it succeeds. If it fails, inspect the failure, make an in-scope correction when safe, repush and recheck. Do not report publication success while deployment is pending or failed.
+7. Verify the public homepage, About page and List of Resources page return successfully. Confirm the public homepage shows the new London issue date and that every newly added resource is present on the public Resources page; use a commit-SHA cache-busting query parameter if necessary.
+8. Only after those checks pass, update automation memory with the date, commit SHA, five story IDs, source URLs, newly added resource hostnames, validation results and public deployment status.
+
+If any publication step is blocked, preserve the work safely and report the exact blocker. Never claim that the edition was published based only on a local commit or push attempt.
