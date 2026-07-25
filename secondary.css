@@ -121,6 +121,29 @@ h1 {
   line-height: 1.55;
 }
 
+.profile-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+
+.profile-link::after {
+  color: var(--accent);
+  content: "↗";
+  font-size: 16px;
+}
+
+.profile-link:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  outline-offset: 3px;
+}
+
 .story-section {
   display: grid;
   gap: 28px;
