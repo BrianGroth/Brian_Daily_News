@@ -31,6 +31,7 @@ For every story:
 - Add a stable, unique `id` beginning with the issue date, for example `2026-07-25-kenwood-dairy-open-day`.
 - Add a location label directly below the headline: `Near NW3`, `Near EC2N`, `London-based` or `Across London`.
 - Add `Walk`, `Book`, `Participate` or `Avoid` only when that is a genuine, useful next action. Do not force an action label onto a hard-news story.
+- Whenever the action is `Book` or `Participate`, add an explicit `actionUrl` pointing directly to the booking/reservation page or the official page explaining how to participate. The visible action tag must be the link. Do not use a generic homepage, search result or unrelated editorial source, and do not show a `Book` or `Participate` tag when no suitable direct action URL exists.
 - Include an image, executive brief, “Why it matters” explanation and direct source URLs.
 - Prefer primary and official sources; use multiple independent sources when they add distinct reporting.
 
@@ -95,5 +96,6 @@ Do not publish until all are true:
 - Plan Ahead contains a real future action or deadline.
 - No Today story semantically repeats Yesterday.
 - Every location and action label is accurate.
+- Every `Book` and `Participate` tag is a working link to its direct booking or participation-details page.
 - Dates, opening times, travel status and availability are checked against current sources.
 - Headlines remain concise and the executive briefs remain comfortable to read at the existing 18–20px body size.

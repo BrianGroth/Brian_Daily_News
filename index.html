@@ -315,6 +315,23 @@
       text-transform: uppercase;
     }
 
+    .action-link {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .action-link:hover {
+      color: var(--paper);
+      background: var(--accent);
+    }
+
+    .action-link:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      outline-offset: 3px;
+    }
+
     .story-body {
       order: 3;
       font-size: clamp(18px, 5vw, 20px);
@@ -625,6 +642,7 @@
             headline: "Springwood has one last curtain",
             location: "Near NW3",
             action: "Book",
+            actionUrl: "https://www.hampsteadtheatre.co.uk/whats-on/2026/springwood/",
             image: images.theatre,
             brief: "Richard Nelson’s world-premiere family drama Springwood closes at Hampstead Theatre tonight. The 7.30pm performance has limited availability; the 2.30pm matinee is sold out. Robert Lindsay and Jemma Redgrave lead the cast in a production lasting about two hours and ten minutes.",
             why: "It is a genuinely last-chance cultural option a short walk from NW3 2RU, with enough availability left to make a spontaneous Saturday booking realistic.",
@@ -638,6 +656,7 @@
             headline: "See the Barbican from the inside out",
             location: "Near EC2N",
             action: "Book",
+            actionUrl: "https://www.barbican.org.uk/whats-on/2026/event/architecture-tours",
             image: images.barbican,
             brief: "The Barbican’s 90-minute architecture tours are running through 31 August. Guides connect Roman ramparts and wartime ruins to the estate’s radical concrete design, including spaces hidden below the Tube line. Tickets are £19.50 and tours leave from the Barbican Centre.",
             why: "It turns a familiar part of the City into an unusually revealing lunchtime or after-work detour, within easy reach of EC2N and bookable well beyond this weekend.",
@@ -650,7 +669,6 @@
             section: "London AI",
             headline: "London’s new AI studio targets the four-week leap",
             location: "London-based",
-            action: "Participate",
             image: images.aiStudio,
             brief: "Deloitte and Google Cloud’s London AI Studio reaches its planned late-July opening window at Deloitte’s New Street Square campus. Client teams will use four-week labs to prototype and validate production-ready agentic systems, while 1,000 UK Deloitte AI and data specialists train on Gemini Enterprise.",
             why: "This is a concrete London investment aimed at closing the gap between impressive AI demonstrations and governed systems that major organisations can actually deploy.",
@@ -678,6 +696,7 @@
             headline: "A new summer fair lands beside the Thames",
             location: "Across London",
             action: "Participate",
+            actionUrl: "https://electricsummer.com/",
             image: images.summerFair,
             brief: "Electric Summer opens at Battersea Power Station on Wednesday 29 July and runs through 31 August. The free-to-enter riverside takeover brings a roller rink, Big Wheel, pétanque, boardwalk games, street food and a bar to Power Station Park.",
             why: "It is a useful diary marker for an easy summer outing: direct on the Northern line, flexible enough for a short visit, and distinct from the indoor mini-golf exhibition featured yesterday.",
@@ -712,6 +731,7 @@
             headline: "Art meets play at Battersea",
             location: "Across London",
             action: "Book",
+            actionUrl: "https://bac.org.uk/whats-on/the-art-of-mini-golf/",
             image: images.golf,
             brief: "The Art of Mini Golf turns nine artist-designed holes into a playable exhibition at Battersea Arts Centre. The women-led line-up includes Miranda July, Danielle Brathwaite-Shirley and Soda Jerk; newly extended dates now run to 9 August.",
             why: "It is a rare London show where the audience physically activates the art — and pay-what-you-can tickets keep it unusually accessible.",
@@ -814,6 +834,7 @@
             headline: "Highgate Wood keeps summer walks local",
             location: "Near NW3",
             action: "Participate",
+            actionUrl: "https://www.cityoflondon.gov.uk/events/highgate-wood-guided-walks",
             image: images.heath,
             brief: "The City’s guided-walk programme at Highgate Wood continues through 9 September, giving north London residents an easy nature option to place into a future weekend.",
             why: "It is a low-effort local plan that can be booked into the diary before a free weekend disappears into errands.",
@@ -864,8 +885,16 @@
       const sources = story.sources.map(([name, url]) =>
         `<a class="source-link" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a>`
       ).join("");
+      const requiresActionUrl = ["Book", "Participate"].includes(story.action);
+      if (requiresActionUrl && !story.actionUrl) {
+        console.warn(`Story ${story.id} is missing a direct actionUrl for ${story.action}.`);
+      }
       const action = story.action
-        ? `<span class="action-label">${escapeHtml(story.action)}</span>`
+        ? requiresActionUrl && story.actionUrl
+          ? `<a class="action-label action-link" href="${escapeHtml(story.actionUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(story.action)}: ${escapeHtml(story.headline)}">${escapeHtml(story.action)}</a>`
+          : requiresActionUrl
+            ? ""
+            : `<span class="action-label">${escapeHtml(story.action)}</span>`
         : "";
 
       return `
