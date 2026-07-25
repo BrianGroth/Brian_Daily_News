@@ -386,6 +386,44 @@
       text-transform: uppercase;
     }
 
+    .site-footer {
+      margin: 8px 0 44px;
+      border-block: 1px solid var(--rule);
+    }
+
+    .site-footer-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer-link {
+      display: flex;
+      min-height: 66px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      font-size: clamp(13px, 3.5vw, 16px);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .site-footer-link + .site-footer-link {
+      border-left: 1px solid var(--rule);
+      padding-left: clamp(14px, 3vw, 28px);
+    }
+
+    .site-footer-link::after {
+      color: var(--accent);
+      content: "↗";
+      font-size: 18px;
+    }
+
+    .site-footer-link:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      outline-offset: 3px;
+    }
+
     .image-credit {
       position: absolute;
       right: 7px;
@@ -528,6 +566,13 @@
       <section class="briefing" id="yesterday" role="tabpanel" aria-labelledby="tab-yesterday" hidden></section>
       <section class="briefing" id="day-before" role="tabpanel" aria-labelledby="tab-day-before" hidden></section>
     </main>
+
+    <footer class="site-footer">
+      <nav class="site-footer-nav" aria-label="About Brian Daily">
+        <a class="site-footer-link" href="about.html">About Brian News</a>
+        <a class="site-footer-link" href="resources.html">List of Resources</a>
+      </nav>
+    </footer>
   </div>
 
   <script>

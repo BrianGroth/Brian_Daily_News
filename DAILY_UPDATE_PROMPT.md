@@ -16,6 +16,25 @@ Brian lives near **NW3 2RU** and works several days each week near **EC2N 4AY**.
 
 Always give first preference to verified current and upcoming events taking place on Hampstead Heath. At the start of each run, actively search the official City of London Hampstead Heath listings and Heath Hands listings before selecting the Near Home story. If a timely, useful and non-repeating Hampstead Heath event is available, it must take the Near Home headline ahead of events elsewhere around NW3. A second distinct Hampstead Heath event may take the Plan Ahead slot when it is strong enough, but never weaken the five-story mix or bypass the zero-repeat rule.
 
+## Running source directory
+
+Maintain `resources.html` as the permanent, growing directory of sites that have been used in published news summaries.
+
+Before researching Today:
+
+1. Read every resource entry in `resources.html`.
+2. Treat entries whose `data-status` is `active` as proven discovery seeds and check the most relevant ones during research. This directory supplements active web discovery; it is never a substitute for live verification or broader searching.
+3. If a resource is ever marked `data-status="do-not-use"` by Brian, preserve it in the directory but never use, search, cite or reactivate it.
+
+Before publishing:
+
+1. Collect the normalized hostname for every source URL used by Today’s five stories.
+2. Append one new resource card for each hostname not already present in `resources.html`, placing it in the most relevant section.
+3. Give each new entry a clear site name, canonical direct URL, one-sentence description, `data-domain`, and `data-status="active"`.
+4. Deduplicate by normalized hostname, ignoring `www.` and URL paths. Do not create a second entry for another article on an existing site.
+5. Never delete an existing entry, change an entry to `do-not-use`, or remove the About/Resources navigation unless Brian explicitly requests it.
+6. Keep the page’s automatic source count, responsive design and back-to-home link working.
+
 Before the five stories, update the compact **Your Morning** strip with:
 
 - Show `Nearby POI` as the first fact and link that text directly to `https://briangroth.github.io/POI/`.
@@ -97,5 +116,7 @@ Do not publish until all are true:
 - No Today story semantically repeats Yesterday.
 - Every location and action label is accurate.
 - Every `Book` and `Participate` tag is a working link to its direct booking or participation-details page.
+- Every hostname cited in Today exists once in `resources.html`, with no duplicate domains and no active use of a `do-not-use` entry.
+- The homepage footer links to `about.html` and `resources.html`, and both pages retain a working back-to-home link.
 - Dates, opening times, travel status and availability are checked against current sources.
 - Headlines remain concise and the executive briefs remain comfortable to read at the existing 18–20px body size.
