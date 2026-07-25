@@ -344,9 +344,9 @@
   <div class="shell">
     <header class="masthead">
       <p class="brand">BRIAN DAILY</p>
-      <p class="issue-line" id="issue-line">London <span class="dot">•</span> Friday 24 July 2026</p>
+      <p class="issue-line" id="issue-line">London <span class="dot">•</span> Saturday 25 July 2026</p>
       <nav class="date-nav" aria-label="Choose briefing date" role="tablist">
-        <button class="date-tab" id="tab-today" role="tab" aria-controls="today" aria-selected="true" data-day="today">Today 24 July</button>
+        <button class="date-tab" id="tab-today" role="tab" aria-controls="today" aria-selected="true" data-day="today">Today 25 July</button>
         <button class="date-tab" id="tab-yesterday" role="tab" aria-controls="yesterday" aria-selected="false" data-day="yesterday">Yesterday</button>
         <button class="date-tab" id="tab-day-before" role="tab" aria-controls="day-before" aria-selected="false" data-day="day-before">Day Before</button>
       </nav>
@@ -395,11 +395,97 @@
         src: "https://images.unsplash.com/photo-1527977966376-1c8408f9f108?auto=format&fit=crop&w=1400&q=86",
         alt: "A military aircraft in flight",
         credit: "Photo: Unsplash"
+      },
+      kenwood: {
+        src: "https://images.squarespace-cdn.com/content/v1/5eff13e8f5beea28d1539c30/ba91c53c-0768-4a13-9b5c-3d55b85772da/Copper%2Bbeeches%2BDairy.jpg",
+        alt: "The historic Kenwood Dairy buildings on Hampstead Heath",
+        credit: "Photo: Heath Hands"
+      },
+      jazz: {
+        src: "https://ealingsummerfestivals.com/wp-content/uploads/2026/06/JAZZ-FINAL-732x1024.jpg",
+        alt: "Poster for the 2026 Ealing Jazz Festival",
+        credit: "Image: Ealing Summer Festivals"
+      },
+      factoryAi: {
+        src: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1400&q=86",
+        alt: "An industrial robot working in a modern production environment",
+        credit: "Photo: Alex Knight / Unsplash"
+      },
+      cyber: {
+        src: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=86",
+        alt: "Cybersecurity code and data displayed on computer screens",
+        credit: "Photo: Adi Goldstein / Unsplash"
+      },
+      electricFlight: {
+        src: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=86",
+        alt: "An aircraft wing above the clouds",
+        credit: "Photo: Ross Parmly / Unsplash"
       }
     };
 
     const issues = {
       today: {
+        label: "London • Saturday 25 July 2026",
+        footer: "Saturday 25 July 2026",
+        stories: [
+          {
+            section: "Near you",
+            headline: "Kenwood opens its hidden dairy",
+            image: images.kenwood,
+            brief: "Kenwood Dairy’s nature centre opens today from 11am–3pm, while the Heath Info Hut welcomes visitors from 10am–2pm. A separate two-hour history walk leaves Hampstead Heath station at 1.45pm, tracing local links to radicals, writers, crime and espionage.",
+            why: "These are unusually specific, low-friction Saturday choices within walking distance of NW3 2RU — and the Dairy normally opens only on selected dates.",
+            sources: [
+              ["Heath Hands", "https://www.heath-hands.org.uk/whatson"],
+              ["Hampstead history walk", "https://www.trybooking.com/uk/events/landing/117470"]
+            ]
+          },
+          {
+            section: "London weekend",
+            headline: "Ealing jazz enters its fifth decade",
+            image: images.jazz,
+            brief: "Ealing Jazz Festival takes over Walpole Park today and Sunday with two stages, street food and a programme spanning acid jazz, crossover sounds and emerging talent. Galliano and 2Fox lead Saturday; London Afrobeat Collective and Mark Kavuma follow on Sunday.",
+            why: "A festival running since 1984 offers both London music history and a useful snapshot of the city’s current jazz scene in one weekend.",
+            sources: [
+              ["Ealing Summer Festivals", "https://ealingsummerfestivals.com/"],
+              ["London events calendar", "https://www.ianvisits.co.uk/calendar/date/2026/07/25"]
+            ]
+          },
+          {
+            section: "Industrial AI",
+            headline: "Arrakis takes agents onto the factory floor",
+            image: images.factoryAi,
+            brief: "London- and Paris-based Arrakis has emerged from stealth with a $30m Series A led by Blossom Capital, following a $7.5m seed round. Its model-agnostic platform embeds governed AI agents into mission-critical work across aerospace, energy, logistics, manufacturing and telecoms.",
+            why: "The pitch moves agentic AI beyond office copilots into regulated physical industries, where integration, auditability and measurable operating gains matter more than demos.",
+            sources: [
+              ["Arrakis", "https://www.arrakis.tech/"],
+              ["Business Wire", "https://www.businesswire.com/news/home/20260722063958/en/"]
+            ]
+          },
+          {
+            section: "AI security",
+            headline: "Ossprey scans the code AI brings in",
+            image: images.cyber,
+            brief: "London software-supply-chain startup Ossprey has raised $2.65m in a pre-seed round led by Episode 1 Ventures. Its continuous scanner checks open-source dependencies for malicious intent before they reach production, including packages introduced through AI-assisted coding.",
+            why: "AI tools are accelerating both code creation and dependency sprawl; Ossprey is targeting the new security bottleneck created when development speed outruns conventional signature-based checks.",
+            sources: [
+              ["Ossprey", "https://www.ossprey.com/blog"],
+              ["UKTN", "https://www.uktech.news/cybersecurity/cyber-startup-ossprey-raises-2m-to-tackle-ai-supply-chain-threats-20260722"]
+            ]
+          },
+          {
+            section: "Deep technology",
+            headline: "Greenjets funds a quieter flight path",
+            image: images.electricFlight,
+            brief: "London-registered Greenjets has raised a $40m Series A to move its electric propulsion systems, aircraft platforms and launch technologies towards production. It says its ducted engines can cut noise by at least two-thirds, use up to 45% less power for equivalent thrust and reach 125 metres per second.",
+            why: "The round backs a tangible London-linked hardware advance: quieter, more efficient propulsion could make drones and electric aircraft easier to certify and operate at scale.",
+            sources: [
+              ["Greenjets funding", "https://www.greenjets.com/news-articles/series-a"],
+              ["Tectonic", "https://www.tectonicdefense.com/greenjets-raises-40m-series-a/"]
+            ]
+          }
+        ]
+      },
+      yesterday: {
         label: "London • Friday 24 July 2026",
         footer: "Friday 24 July 2026",
         stories: [
@@ -461,7 +547,7 @@
           }
         ]
       },
-      yesterday: {
+      "day-before": {
         label: "London • Thursday 23 July 2026",
         footer: "Thursday 23 July 2026",
         stories: [
@@ -504,52 +590,6 @@
             brief: "Potentially AI marked its admission to London’s junior market after a £10m reverse takeover, pitching one interface for a broad range of AI models.",
             why: "A London listing creates a public benchmark for the value investors place on model-aggregation businesses.",
             sources: [["London Stock Exchange", "https://www.londonstockexchange.com/discover/news-and-insights/potentially-ai-plc-welcomed-london-stock-exchange-market-close-ceremony-following-aim-admission-and-ps10-million-reverse-takeover"]]
-          }
-        ]
-      },
-      "day-before": {
-        label: "London • Wednesday 22 July 2026",
-        footer: "Wednesday 22 July 2026",
-        stories: [
-          {
-            section: "Technology",
-            headline: "Galaxy Unpacked lands in London",
-            image: images.fold,
-            brief: "Samsung brought its summer hardware keynote to the Thames, revealing a new wide-format Galaxy Z Fold 8, an Ultra model and the Flip 8.",
-            why: "The event puts London at the centre of a global product cycle with immediate implications for mobile design.",
-            sources: [["T3 live report", "https://www.t3.com/live/news/samsung-unpacked-2026-z-fold-8-updates"]]
-          },
-          {
-            section: "AI & defence",
-            headline: "Britain names its robo-wingman push",
-            image: images.defence,
-            brief: "The UK’s collaborative combat aircraft effort is now called Storm Fighter, with £300m earmarked to start development of autonomous aircraft working alongside crewed jets.",
-            why: "AI autonomy is moving from demonstrations into formal procurement — with London policy decisions shaping the programme.",
-            sources: [["Axios", "https://www.axios.com/2026/07/22/uk-storm-fighter-drones-air-chiefs"]]
-          },
-          {
-            section: "Near you",
-            headline: "A free jazz date for Parliament Hill",
-            image: images.heath,
-            brief: "The City of London confirmed KIX Jazz Orchestra for Sunday’s free bandstand concert, with picnics encouraged and no booking required.",
-            why: "It is high-quality local programming within minutes of NW3 2RU and costs nothing.",
-            sources: [["City of London", "https://www.cityoflondon.gov.uk/events/parliament-hill-summer-concerts"]]
-          },
-          {
-            section: "AI & work",
-            headline: "London asks who AI will disrupt first",
-            image: images.cityHall,
-            brief: "A new City Hall research programme is examining workforce exposure to AI as the capital develops training and business-support responses.",
-            why: "Better occupation-level evidence should make London’s skills spending more targeted.",
-            sources: [["Talk London", "https://www.london.gov.uk/talk-london/topics/skills-and-education/artificial-intelligence-london/updates/1266"]]
-          },
-          {
-            section: "City",
-            headline: "Londinium is reimagined near the Square Mile",
-            image: images.london,
-            brief: "Reimagining Londinium, one of the City’s current summer exhibitions, reframes Roman London for a contemporary audience and runs through 31 August.",
-            why: "It offers a useful cultural detour close to EC2N 4AY and the City’s office core.",
-            sources: [["City of London events", "https://www.cityoflondon.gov.uk/events"]]
           }
         ]
       }
