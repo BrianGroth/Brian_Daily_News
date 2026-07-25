@@ -12,14 +12,19 @@ Brian lives near **NW3 2RU** and works several days each week near **EC2N 4AY**.
 4. **London Technology** — one significant technology advancement with a material, specific London connection.
 5. **Plan Ahead** — one London event, deadline, ticket release, scheduled disruption or closing date that benefits from acting early.
 
+### Hampstead Heath headline preference
+
+Always give first preference to verified current and upcoming events taking place on Hampstead Heath. At the start of each run, actively search the official City of London Hampstead Heath listings and Heath Hands listings before selecting the Near Home story. If a timely, useful and non-repeating Hampstead Heath event is available, it must take the Near Home headline ahead of events elsewhere around NW3. A second distinct Hampstead Heath event may take the Plan Ahead slot when it is strong enough, but never weaken the five-story mix or bypass the zero-repeat rule.
+
 Before the five stories, update the compact **Your Morning** strip with:
 
-- `Home day` or `Office day` when Brian's schedule is available; otherwise use `Day not set`.
-- London's high and low temperature.
+- Show `Nearby POI` as the first fact and link that text directly to `https://briangroth.github.io/POI/`.
+- Show London's high and low temperature and link the temperature text itself directly to the relevant Met Office forecast URL.
 - The most decision-relevant rain window.
 - Pollen or air-quality information when notable.
 - Current Northern line and London Overground status. Make each status value itself a link to `https://tfl.gov.uk/tube-dlr-overground/status/`.
-- Keep the Met Office source link for the weather data, but do not add a separate TfL source link beneath the transport rows.
+- Do not show separate `Met Office` text or a separate Met Office source link; the linked temperature is the only weather-source link.
+- Do not add a separate TfL source link beneath the transport rows.
 
 For every story:
 
@@ -84,6 +89,7 @@ Do not publish until all are true:
 
 - Exactly five stories appear in the required order.
 - Near Home is genuinely close to NW3 2RU.
+- A verified, non-repeating Hampstead Heath event was selected for Near Home whenever one was available.
 - Near Work is genuinely useful around EC2N 4AY.
 - Both AI and technology stories have material London connections.
 - Plan Ahead contains a real future action or deadline.

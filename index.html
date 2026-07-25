@@ -128,7 +128,7 @@
 
     .date-tab:focus-visible,
     .source-link:focus-visible,
-    .morning-link:focus-visible,
+    .morning-fact-link:focus-visible,
     .morning-status-link:focus-visible {
       outline: 3px solid color-mix(in srgb, var(--accent) 34%, transparent);
       outline-offset: -3px;
@@ -173,6 +173,11 @@
       border-left: 1px solid var(--rule);
     }
 
+    .morning-fact-link {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
     .morning-transit {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -194,22 +199,6 @@
     }
 
     .morning-status-link {
-      text-underline-offset: 3px;
-    }
-
-    .morning-sources {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 10px 0;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .morning-link {
-      min-height: 30px;
-      display: inline-flex;
-      align-items: center;
       text-underline-offset: 3px;
     }
 
@@ -446,13 +435,6 @@
         border-left: 1px solid var(--rule);
       }
 
-      .morning-sources {
-        grid-column: 1 / -1;
-        border-top: 1px solid var(--rule);
-        padding: 7px 14px 5px;
-        font-size: 10px;
-      }
-
       .story:not(:first-of-type) {
         grid-template-columns: minmax(250px, .84fr) minmax(0, 1fr);
         gap: 30px;
@@ -625,16 +607,15 @@
         label: "London • Saturday 25 July 2026",
         footer: "Saturday 25 July 2026",
         morning: {
-          mode: "Home day",
+          mode: "Nearby POI",
+          modeUrl: "https://briangroth.github.io/POI/",
           temperature: "28° / 17°",
+          weatherUrl: "https://weather.metoffice.gov.uk/forecast/gcpvj0v07",
           rain: "Dry all day · <5%",
           pollen: "Very high pollen",
           transit: [
             ["Northern", "Good service", "good", "https://tfl.gov.uk/tube-dlr-overground/status/"],
             ["Overground", "Check live", "check", "https://tfl.gov.uk/tube-dlr-overground/status/"]
-          ],
-          sources: [
-            ["Met Office", "https://weather.metoffice.gov.uk/forecast/gcpvj0v07"]
           ]
         },
         stories: [
@@ -849,8 +830,17 @@
     function renderMorning(morning) {
       if (!morning) return "";
 
-      const facts = [morning.mode, morning.temperature, morning.rain, morning.pollen]
-        .map(fact => `<div class="morning-fact">${escapeHtml(fact)}</div>`)
+      const facts = [
+        [morning.mode, morning.modeUrl],
+        [morning.temperature, morning.weatherUrl],
+        [morning.rain],
+        [morning.pollen]
+      ]
+        .map(([fact, url]) => `<div class="morning-fact">${
+          url
+            ? `<a class="morning-fact-link" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(fact)}</a>`
+            : escapeHtml(fact)
+        }</div>`)
         .join("");
       const transit = morning.transit.map(([line, status, tone, url]) => `
         <div class="morning-transit">
@@ -858,9 +848,6 @@
           <a class="morning-status-link service-${escapeHtml(tone)}" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(status)}</a>
         </div>
       `).join("");
-      const sources = morning.sources.map(([name, url]) =>
-        `<a class="morning-link" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a>`
-      ).join("");
 
       return `
         <aside class="morning" aria-label="Your morning at a glance">
@@ -868,7 +855,6 @@
           <div class="morning-facts">${facts}</div>
           <div class="morning-network">
             ${transit}
-            <div class="morning-sources">${sources}</div>
           </div>
         </aside>
       `;
