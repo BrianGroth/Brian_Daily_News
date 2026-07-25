@@ -5,6 +5,7 @@
  */
 export const CATEGORIES = [
   { id: 'plaque',  label: 'Plaques',    icon: '🔵', defaultOn: true },
+  { id: 'postcard', label: 'Historic views', icon: '🕰️', defaultOn: true },
   { id: 'historic', label: 'Historic',  icon: '🏛️', defaultOn: true },
   { id: 'museum',  label: 'Museums',    icon: '🖼️', defaultOn: true },
   { id: 'article', label: 'Wikipedia',  icon: '📖', defaultOn: true },

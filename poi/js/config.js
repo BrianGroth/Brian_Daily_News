@@ -36,6 +36,14 @@ export const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
 export const NHLE_QUERY_URL =
   'https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/' +
   'National_Heritage_List_for_England_NHLE_v02_VIEW/FeatureServer/0/query';
+export const CITY_OF_LONDON_MAPSERVER =
+  'https://www.mapping.cityoflondon.gov.uk/arcgis/rest/services/INSPIRE/MapServer';
+export const CITY_OF_LONDON_HERITAGE_MAPSERVER =
+  'https://www.mapping.cityoflondon.gov.uk/arcgis/rest/services/' +
+  'COMPASS_Heritage_Estate/MapServer';
+export const CITY_OF_LONDON_POSTCARD_MAPSERVER =
+  'https://www.mapping.cityoflondon.gov.uk/arcgis/rest/services/' +
+  'COMPASS_Hampstead_Historic_Postcards/MapServer';
 
 // Commons thumbnails: full-resolution P18 images are routinely 0.5-20 MB.
 export const IMAGE_WIDTH_PX = 400;

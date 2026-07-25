@@ -39,6 +39,7 @@ test('the inscription is carried through as its own field', () => {
   assert.match(poi.inscription, /lived here in 1811/);
   assert.equal(poi.meta.erectedBy, 'English Heritage');
   assert.equal(poi.meta.openPlaquesId, '580');
+  assert.equal(poi.links[0].url, 'https://openplaques.org/plaques/580');
 });
 
 test('a plaque with an inscription but no name is kept and given a title', () => {

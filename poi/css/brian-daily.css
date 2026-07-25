@@ -164,6 +164,31 @@ a {
     font-size: 23px;
 }
 
+.map-search-area {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    z-index: 500;
+    min-height: 48px;
+    transform: translateX(-50%);
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    padding: 10px 18px;
+    color: var(--paper);
+    background: var(--ink);
+    box-shadow: 0 6px 20px rgb(17 17 15 / .16);
+    font: 700 14px/1 var(--sans);
+    cursor: pointer;
+}
+
+.map-search-area[hidden] {
+    display: none;
+}
+
+.map-search-area:hover {
+    background: var(--green);
+}
+
 .map-guide {
     display: flex;
     min-height: 42px;
@@ -218,6 +243,10 @@ a {
     border-radius: 50%;
     border-color: #fff;
     box-shadow: 0 0 0 1px rgb(17 17 15 / .4);
+}
+
+.poi-pin--postcard {
+    --pin: var(--accent);
 }
 
 .poi-pin--nearest {

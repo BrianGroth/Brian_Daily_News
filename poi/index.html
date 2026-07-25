@@ -26,7 +26,8 @@
             https://overpass.private.coffee
             https://en.wikipedia.org
             https://www.wikidata.org
-            https://services-eu1.arcgis.com;
+            https://services-eu1.arcgis.com
+            https://www.mapping.cityoflondon.gov.uk;
         base-uri 'none';
         form-action 'none';
         object-src 'none'">
@@ -44,7 +45,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
     <link rel="stylesheet" href="./css/styles.css">
-    <link rel="stylesheet" href="./css/brian-daily.css?v=5">
+    <link rel="stylesheet" href="./css/brian-daily.css?v=6">
 
     <link rel="preconnect" href="https://overpass-api.de" crossorigin>
     <link rel="preconnect" href="https://en.wikipedia.org" crossorigin>
@@ -69,11 +70,14 @@
 
     <div class="map-shell shell">
         <div id="map" class="map" role="application" aria-label="Map of nearby places"></div>
+        <button type="button" id="search-area" class="map-search-area" hidden>
+            Search this area
+        </button>
         <button type="button" id="recentre" class="map-recentre" aria-label="Centre the map on my location">
             <span aria-hidden="true">◎</span>
             Centre on me
         </button>
-        <p class="map-guide">Drag to explore <span aria-hidden="true">•</span> Tap a pin for details</p>
+        <p class="map-guide">Drag, then search this area <span aria-hidden="true">•</span> Tap a pin for details</p>
     </div>
 
     <div class="location-bar shell">
@@ -101,7 +105,8 @@
         <p>
             Map data &amp; tiles &copy; OpenStreetMap contributors (ODbL).
             Places from OpenStreetMap, Wikipedia &amp; Wikidata (CC BY-SA),
-            and Historic England (Open Government Licence).
+            Historic England (Open Government Licence), OpenPlaques,
+            and City of London heritage data.
             Map rendering by <a href="https://leafletjs.com">Leaflet</a>.
         </p>
         <a class="footer__back" href="../index.html">Back to Brian Daily</a>

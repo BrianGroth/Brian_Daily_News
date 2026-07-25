@@ -1,5 +1,5 @@
 import { OVERPASS_ENDPOINTS, OVERPASS_TIMEOUT_MS, CACHE_TILE_DECIMALS } from '../config.js';
-import { fetchJSONWithFallback } from '../lib/http.js';
+import { fetchJSONWithFallback, safeHttpsUrl } from '../lib/http.js';
 import { withCache } from '../lib/cache.js';
 import { tileKey } from '../lib/geo.js';
 import { categoriseOsmTags } from '../lib/categories.js';
@@ -54,6 +54,9 @@ export function osmElementToPOI(element) {
   if (!coords) return null;
 
   const category = categoriseOsmTags(tags);
+  const openPlaquesUrl = tags['openplaques:id']
+    ? safeHttpsUrl(`https://openplaques.org/plaques/${tags['openplaques:id']}`)
+    : null;
 
   return {
     id: `osm:${element.type}/${element.id}`,
@@ -67,7 +70,7 @@ export function osmElementToPOI(element) {
     inscription: tags.inscription ?? null,
     description: tags.description ?? null,
     imageUrl: null,
-    links: [],
+    links: openPlaquesUrl ? [{ url: openPlaquesUrl, label: 'OpenPlaques details' }] : [],
     meta: {
       // `wikidata` is the plaque/building itself; `subject:wikidata` is the
       // person it commemorates. Most London plaques have only the latter, and
