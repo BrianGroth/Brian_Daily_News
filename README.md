@@ -12,3 +12,5 @@ The issue archive is held in the `issues` object near the bottom of `index.html`
 3. Replace `today` with the new five-story briefing.
 
 The date navigation, responsive layout and accessible tab behaviour require no build step.
+
+See `DAILY_UPDATE_PROMPT.md` for the recurring-task rules covering the personal five-part issue structure, adjacent-day deduplication and London-only AI selection.

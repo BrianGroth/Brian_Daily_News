@@ -1,0 +1,91 @@
+# Recurring task instructions
+
+Add the following block to the recurring Brian Daily update prompt.
+
+## Personal edition rules
+
+Brian lives near **NW3 2RU** and works several days each week near **EC2N 4AY**. Build each new issue as a five-part personal decision sheet, in this exact order:
+
+1. **Near Home** — one useful, timely item within roughly a 20-minute walk of NW3 2RU.
+2. **Near Work** — one useful, timely item around Liverpool Street, Bishopsgate, Broadgate, Spitalfields or the Square Mile near EC2N 4AY.
+3. **London AI** — one significant AI story with a material, specific London connection.
+4. **London Technology** — one significant technology advancement with a material, specific London connection.
+5. **Plan Ahead** — one London event, deadline, ticket release, scheduled disruption or closing date that benefits from acting early.
+
+Before the five stories, update the compact **Your Morning** strip with:
+
+- `Home day` or `Office day` when Brian's schedule is available; otherwise use `Day not set`.
+- London's high and low temperature.
+- The most decision-relevant rain window.
+- Pollen or air-quality information when notable.
+- Current Northern line and London Overground status, with links to the Met Office and TfL.
+
+For every story:
+
+- Add a stable, unique `id` beginning with the issue date, for example `2026-07-25-kenwood-dairy-open-day`.
+- Add a location label directly below the headline: `Near NW3`, `Near EC2N`, `London-based` or `Across London`.
+- Add `Walk`, `Book`, `Participate` or `Avoid` only when that is a genuine, useful next action. Do not force an action label onto a hard-news story.
+- Include an image, executive brief, “Why it matters” explanation and direct source URLs.
+- Prefer primary and official sources; use multiple independent sources when they add distinct reporting.
+
+## Zero-repeat rule
+
+Today's five stories must not repeat any story from Yesterday.
+
+Before writing Today:
+
+1. Read all five Yesterday story IDs, headlines, briefs, entities, events and source URLs.
+2. Build a rejection list containing their core subjects and developments.
+3. Reject a candidate if it covers the same underlying event, announcement, funding round, product launch, exhibition, policy decision or continuing development—even when the candidate has a different headline, image, publication or angle.
+4. Do not treat a follow-up, recap, reaction, opinion piece or second source about Yesterday's subject as a new story.
+5. A continuing story may return only after at least one full issue has passed **and** there is a material new development that changes what Brian should know or do. State the new development explicitly.
+6. After drafting, compare every Today story against every Yesterday story: 25 semantic comparisons. Replace any ambiguous match.
+7. Ensure all adjacent issue pairs have distinct IDs. The page's `assertNoAdjacentRepeats()` check must pass.
+
+When rolling the archive forward:
+
+1. Remove the old `day-before` issue.
+2. Move `yesterday` to `day-before` unchanged.
+3. Move `today` to `yesterday` unchanged.
+4. Insert the new, deduplicated issue as `today`.
+
+Never rewrite archived stories merely to make them appear different.
+
+## London-only AI rule
+
+Do not include a national or global AI story merely because it is important.
+
+An AI story qualifies only when at least one material London connection is central to the development:
+
+- the company or research team is headquartered in London or has a substantial London operation directly involved;
+- the funding, launch, deployment, trial, regulation or public programme is specifically taking place in London;
+- the development materially affects London workers, businesses, transport, healthcare, universities, public services or the London economy;
+- a London institution is a principal actor, not simply quoted for commentary.
+
+Reject stories that:
+
+- concern UK policy generally but have no distinct London consequence;
+- add “London” only because a spokesperson, conference or publication happens to be there;
+- are global product announcements with no London-specific launch, deployment, investment or impact;
+- mention a London office incidentally;
+- rely on speculation about possible future relevance to London.
+
+For each AI candidate, write a private one-sentence test before inclusion:
+
+> “This is a London story because ___.”
+
+If that sentence cannot name a concrete London actor, place and consequence, reject the story.
+
+## Final quality gate
+
+Do not publish until all are true:
+
+- Exactly five stories appear in the required order.
+- Near Home is genuinely close to NW3 2RU.
+- Near Work is genuinely useful around EC2N 4AY.
+- Both AI and technology stories have material London connections.
+- Plan Ahead contains a real future action or deadline.
+- No Today story semantically repeats Yesterday.
+- Every location and action label is accurate.
+- Dates, opening times, travel status and availability are checked against current sources.
+- Headlines remain concise and the executive briefs remain comfortable to read at the existing 18–20px body size.

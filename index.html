@@ -127,13 +127,85 @@
     }
 
     .date-tab:focus-visible,
-    .source-link:focus-visible {
+    .source-link:focus-visible,
+    .morning-link:focus-visible {
       outline: 3px solid color-mix(in srgb, var(--accent) 34%, transparent);
       outline-offset: -3px;
     }
 
     main {
       min-height: 60vh;
+    }
+
+    .morning {
+      margin-top: 28px;
+      border-block: 2px solid var(--ink);
+    }
+
+    .morning-title {
+      margin: 0;
+      padding: 11px 0 9px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .morning-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .morning-fact {
+      min-width: 0;
+      padding: 13px 10px 12px 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--serif);
+      font-size: clamp(19px, 5.3vw, 24px);
+      line-height: 1.1;
+    }
+
+    .morning-fact:nth-child(even) {
+      padding-left: 14px;
+      border-left: 1px solid var(--rule);
+    }
+
+    .morning-transit {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 48px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 16px;
+    }
+
+    .service-good {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .service-check {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .morning-sources {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 10px 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .morning-link {
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      text-underline-offset: 3px;
     }
 
     .briefing {
@@ -155,7 +227,7 @@
       border-bottom: 1px solid var(--rule);
     }
 
-    .story:first-child {
+    .story:first-of-type {
       padding-top: 30px;
     }
 
@@ -212,6 +284,41 @@
       font-weight: 400;
       line-height: .98;
       letter-spacing: -.028em;
+    }
+
+    .story-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-top: 14px;
+      color: #30302d;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .story-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .story-location::before {
+      width: 7px;
+      height: 7px;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .action-label {
+      padding: 4px 8px 3px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
     }
 
     .story-body {
@@ -281,43 +388,103 @@
     }
 
     @media (min-width: 720px) {
-      .story:not(:first-child) {
+      .morning {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) minmax(250px, .8fr);
+        align-items: stretch;
+      }
+
+      .morning-title {
+        display: flex;
+        align-items: center;
+        min-width: 145px;
+        border-right: 1px solid var(--rule);
+        border-bottom: 0;
+        padding-right: 24px;
+      }
+
+      .morning-facts {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .morning-fact {
+        display: flex;
+        align-items: center;
+        padding: 12px 14px;
+        border-right: 1px solid var(--rule);
+        border-bottom: 0;
+        font-size: 17px;
+      }
+
+      .morning-fact:nth-child(even) {
+        border-left: 0;
+      }
+
+      .morning-network {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .morning-transit {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 3px;
+        min-height: 0;
+        padding: 8px 14px;
+        border-bottom: 0;
+        font-size: 12px;
+      }
+
+      .morning-transit + .morning-transit {
+        border-left: 1px solid var(--rule);
+      }
+
+      .morning-sources {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--rule);
+        padding: 7px 14px 5px;
+        font-size: 10px;
+      }
+
+      .story:not(:first-of-type) {
         grid-template-columns: minmax(250px, .84fr) minmax(0, 1fr);
         gap: 30px;
         align-items: center;
       }
 
-      .story:not(:first-child) .story-copy {
+      .story:not(:first-of-type) .story-copy {
         display: block;
       }
 
-      .story:not(:first-child) .story-media {
+      .story:not(:first-of-type) .story-media {
         order: 1;
       }
 
-      .story:not(:first-child) .story-heading,
-      .story:not(:first-child) .story-body {
+      .story:not(:first-of-type) .story-heading,
+      .story:not(:first-of-type) .story-body {
         order: initial;
       }
 
-      .story:not(:first-child) h2 {
+      .story:not(:first-of-type) h2 {
         font-size: clamp(31px, 4vw, 43px);
       }
 
-      .story:not(:first-child) .story-index {
+      .story:not(:first-of-type) .story-index {
         font-size: 39px;
       }
 
-      .story:first-child {
+      .story:first-of-type {
         grid-template-columns: minmax(0, 1fr) minmax(350px, 1.2fr);
         gap: 24px 34px;
       }
 
-      .story:first-child .story-heading {
+      .story:first-of-type .story-heading {
         align-self: end;
       }
 
-      .story:first-child .story-media {
+      .story:first-of-type .story-media {
         order: 1;
         grid-column: 2;
         grid-row: 1 / 3;
@@ -325,7 +492,7 @@
         aspect-ratio: auto;
       }
 
-      .story:first-child .story-body {
+      .story:first-of-type .story-body {
         order: 2;
         grid-column: 1;
       }
@@ -427,10 +594,27 @@
       today: {
         label: "London • Saturday 25 July 2026",
         footer: "Saturday 25 July 2026",
+        morning: {
+          mode: "Home day",
+          temperature: "28° / 17°",
+          rain: "Rain late · 20%",
+          pollen: "Very high pollen",
+          transit: [
+            ["Northern", "Good service", "good"],
+            ["Overground", "Check live", "check"]
+          ],
+          sources: [
+            ["Met Office", "https://weather.metoffice.gov.uk/forecast/gcpvj0v07"],
+            ["TfL", "https://tfl.gov.uk/tube-dlr-overground/status/"]
+          ]
+        },
         stories: [
           {
-            section: "Near you",
+            id: "2026-07-25-kenwood-dairy-open-day",
+            section: "Near home",
             headline: "Kenwood opens its hidden dairy",
+            location: "Near NW3",
+            action: "Participate",
             image: images.kenwood,
             brief: "Kenwood Dairy’s nature centre opens today from 11am–3pm, while the Heath Info Hut welcomes visitors from 10am–2pm. A separate two-hour history walk leaves Hampstead Heath station at 1.45pm, tracing local links to radicals, writers, crime and espionage.",
             why: "These are unusually specific, low-friction Saturday choices within walking distance of NW3 2RU — and the Dairy normally opens only on selected dates.",
@@ -440,19 +624,24 @@
             ]
           },
           {
-            section: "London weekend",
-            headline: "Ealing jazz enters its fifth decade",
-            image: images.jazz,
-            brief: "Ealing Jazz Festival takes over Walpole Park today and Sunday with two stages, street food and a programme spanning acid jazz, crossover sounds and emerging talent. Galliano and 2Fox lead Saturday; London Afrobeat Collective and Mark Kavuma follow on Sunday.",
-            why: "A festival running since 1984 offers both London music history and a useful snapshot of the city’s current jazz scene in one weekend.",
+            id: "2026-07-25-old-broad-street-works",
+            section: "Near work",
+            headline: "City street works reshape the office approach",
+            location: "Near EC2N",
+            action: "Avoid",
+            image: images.exchange,
+            brief: "The Old Broad Street and Threadneedle Street pedestrian-priority works are changing access near Bishopsgate, with signed diversions for drivers and phased construction close to the EC2N office area.",
+            why: "This is the kind of hyperlocal change worth knowing before an office day: it can alter the final walking, cycling or taxi approach around Liverpool Street and the City cluster.",
             sources: [
-              ["Ealing Summer Festivals", "https://ealingsummerfestivals.com/"],
-              ["London events calendar", "https://www.ianvisits.co.uk/calendar/date/2026/07/25"]
+              ["City of London project", "https://newsite.cityoflondon.gov.uk/services/streets/projects-and-proposals/pedestrian-priority-streets-programme/old-broad-street-threadneedle-street-scheme"],
+              ["City alley programme", "https://news.cityoflondon.gov.uk/city-of-london-reveals-re-invention-of-square-miles-historic-alleys/"]
             ]
           },
           {
-            section: "Industrial AI",
+            id: "2026-07-25-arrakis-industrial-ai-series-a",
+            section: "London AI",
             headline: "Arrakis takes agents onto the factory floor",
+            location: "London-based",
             image: images.factoryAi,
             brief: "London- and Paris-based Arrakis has emerged from stealth with a $30m Series A led by Blossom Capital, following a $7.5m seed round. Its model-agnostic platform embeds governed AI agents into mission-critical work across aerospace, energy, logistics, manufacturing and telecoms.",
             why: "The pitch moves agentic AI beyond office copilots into regulated physical industries, where integration, auditability and measurable operating gains matter more than demos.",
@@ -462,8 +651,10 @@
             ]
           },
           {
-            section: "AI security",
+            id: "2026-07-25-ossprey-ai-code-security",
+            section: "London technology",
             headline: "Ossprey scans the code AI brings in",
+            location: "London-based",
             image: images.cyber,
             brief: "London software-supply-chain startup Ossprey has raised $2.65m in a pre-seed round led by Episode 1 Ventures. Its continuous scanner checks open-source dependencies for malicious intent before they reach production, including packages introduced through AI-assisted coding.",
             why: "AI tools are accelerating both code creation and dependency sprawl; Ossprey is targeting the new security bottleneck created when development speed outruns conventional signature-based checks.",
@@ -473,14 +664,17 @@
             ]
           },
           {
-            section: "Deep technology",
-            headline: "Greenjets funds a quieter flight path",
-            image: images.electricFlight,
-            brief: "London-registered Greenjets has raised a $40m Series A to move its electric propulsion systems, aircraft platforms and launch technologies towards production. It says its ducted engines can cut noise by at least two-thirds, use up to 45% less power for equivalent thrust and reach 125 metres per second.",
-            why: "The round backs a tangible London-linked hardware advance: quieter, more efficient propulsion could make drones and electric aircraft easier to certify and operate at scale.",
+            id: "2026-07-25-bbc-proms-plan-ahead",
+            section: "Plan ahead",
+            headline: "Proms keep world-class nights within reach",
+            location: "Across London",
+            action: "Book",
+            image: images.jazz,
+            brief: "The BBC Proms season runs into September with 86 concerts and more than 3,000 artists, mostly at the Royal Albert Hall. Same-day standing places remain available for £8, while seated tickets can be planned in advance.",
+            why: "It is an unusually affordable way to put a major London cultural night into the diary before the best dates and seats disappear.",
             sources: [
-              ["Greenjets funding", "https://www.greenjets.com/news-articles/series-a"],
-              ["Tectonic", "https://www.tectonicdefense.com/greenjets-raises-40m-series-a/"]
+              ["BBC Proms overview", "https://www.bbc.co.uk/proms"],
+              ["Royal Albert Hall", "https://www.royalalberthall.com/tickets/proms"]
             ]
           }
         ]
@@ -490,8 +684,11 @@
         footer: "Friday 24 July 2026",
         stories: [
           {
+            id: "2026-07-24-hampstead-weekend-guide",
             section: "Near you",
             headline: "Your Hampstead weekend, edited",
+            location: "Near NW3",
+            action: "Walk",
             image: images.heath,
             brief: "Stay local on Saturday for the Heath Info Hut open day, Kenwood Dairy’s nature centre and a free wildlife drop-in. On Sunday, KIX Jazz Orchestra plays Parliament Hill Bandstand from 3–5pm — free, with no booking.",
             why: "All four picks sit on or beside Hampstead Heath, making a genuinely low-friction weekend around NW3 2RU.",
@@ -501,8 +698,11 @@
             ]
           },
           {
+            id: "2026-07-24-battersea-art-mini-golf",
             section: "Culture",
             headline: "Art meets play at Battersea",
+            location: "Across London",
+            action: "Book",
             image: images.golf,
             brief: "The Art of Mini Golf turns nine artist-designed holes into a playable exhibition at Battersea Arts Centre. The women-led line-up includes Miranda July, Danielle Brathwaite-Shirley and Soda Jerk; newly extended dates now run to 9 August.",
             why: "It is a rare London show where the audience physically activates the art — and pay-what-you-can tickets keep it unusually accessible.",
@@ -512,8 +712,10 @@
             ]
           },
           {
+            id: "2026-07-24-city-hall-ai-workforce",
             section: "AI & work",
             headline: "City Hall maps London’s AI exposure",
+            location: "Across London",
             image: images.cityHall,
             brief: "City Hall has commissioned fresh research into how AI could reshape jobs and skills across the capital. It follows a £12m, three-year programme offering London SMEs readiness assessments, mentoring and practical adoption support.",
             why: "The question is shifting from whether London adopts AI to who benefits, which roles change first and how smaller firms close the capability gap.",
@@ -524,8 +726,10 @@
             ]
           },
           {
+            id: "2026-07-24-samsung-london-unpacked",
             section: "Technology",
             headline: "Samsung unfolds its next chapter in London",
+            location: "Across London",
             image: images.fold,
             brief: "Samsung used a Thames-side Galaxy Unpacked to reveal the Z Fold 8, a larger Fold 8 Ultra and the Flip 8, alongside new wearables. Pre-orders are open ahead of an August on-sale date.",
             why: "London hosting a global hardware launch underlines the capital’s pull as a stage for consumer technology — while wider foldables push the category toward a more mainstream shape.",
@@ -535,8 +739,10 @@
             ]
           },
           {
+            id: "2026-07-24-potentially-ai-aim-listing",
             section: "Markets",
             headline: "A London AI platform arrives on AIM",
+            location: "Near EC2N",
             image: images.exchange,
             brief: "London-headquartered Potentially AI has completed admission to AIM following a £10m reverse takeover. The company says its platform will aggregate access to more than 1,000 open-source and frontier AI models.",
             why: "The listing gives public-market investors a new route into London’s AI infrastructure layer, while testing appetite for smaller UK technology flotations.",
@@ -552,44 +758,57 @@
         footer: "Thursday 23 July 2026",
         stories: [
           {
-            section: "Technology",
-            headline: "Foldables take over the Thames",
-            image: images.fold,
-            brief: "Samsung’s second Unpacked of 2026 put three folding phones and two watches on a London stage, with a wider Fold 8 format taking the lead.",
-            why: "The launch makes London the first global audience for Samsung’s latest bet on the post-slab smartphone.",
-            sources: [["T3", "https://www.t3.com/live/news/samsung-unpacked-2026-z-fold-8-updates"]]
+            id: "2026-07-23-storm-fighter-autonomy",
+            section: "AI & defence",
+            headline: "Britain names its robo-wingman push",
+            location: "Across London",
+            image: images.defence,
+            brief: "The UK’s collaborative combat aircraft effort is now called Storm Fighter, with £300m earmarked to begin developing autonomous aircraft designed to operate alongside crewed jets.",
+            why: "AI autonomy is moving from demonstrations into formal procurement, with London policy and defence investment decisions shaping the programme.",
+            sources: [["Axios", "https://www.axios.com/2026/07/22/uk-storm-fighter-drones-air-chiefs"]]
           },
           {
-            section: "Near you",
-            headline: "Parliament Hill tunes up for Sunday",
-            image: images.heath,
-            brief: "KIX Jazz Orchestra is set for a free 3pm performance at Parliament Hill Bandstand, part of a summer series running through August.",
-            why: "It is the standout no-booking cultural option within easy reach of NW3 2RU.",
-            sources: [["City of London", "https://www.cityoflondon.gov.uk/events/parliament-hill-summer-concerts"]]
+            id: "2026-07-23-liverpool-street-redevelopment",
+            section: "Near work",
+            headline: "Liverpool Street’s next chapter takes shape",
+            location: "Near EC2N",
+            action: "Avoid",
+            image: images.exchange,
+            brief: "Plans around Liverpool Street include remodelled concourses, new station entrances, lifts and escalators, commercial space and a new public terrace, all directly beside the EC2N office area.",
+            why: "Even before construction phases begin, the scale of the scheme matters for future access, crowd flow and the working environment around Bishopsgate.",
+            sources: [["City of London planning record", "https://democracy.cityoflondon.gov.uk/mgAi.aspx?ID=170028"]]
           },
           {
+            id: "2026-07-23-dsit-london-tech-warning",
             section: "AI & policy",
             headline: "Tech sector rallies around DSIT",
+            location: "Across London",
             image: images.cityHall,
             brief: "UK technology groups warned that breaking up the Department for Science, Innovation and Technology could slow the AI Safety Institute, sovereign AI work and public-service digitisation.",
             why: "Much of the affected policy and industry network is centred in London; a machinery-of-government change could reset investment priorities.",
             sources: [["IT Pro", "https://www.itpro.com/business/policy-and-legislation/uk-tech-trade-associations-hit-out-amidst-reports-dsit-could-be-scrapped"]]
           },
           {
-            section: "Culture",
-            headline: "Nine unruly holes, one London landmark",
-            image: images.golf,
-            brief: "Battersea Arts Centre’s playable mini-golf exhibition combines feminist history, pop culture and speculative art in a nine-hole route through the building.",
-            why: "The format turns a major arts venue into a social, participatory summer destination.",
-            sources: [["Battersea Arts Centre", "https://bac.org.uk/whats-on/the-art-of-mini-golf/"]]
+            id: "2026-07-23-reimagining-londinium",
+            section: "City culture",
+            headline: "Roman London is reimagined in the Square Mile",
+            location: "Near EC2N",
+            action: "Walk",
+            image: images.london,
+            brief: "Reimagining Londinium is one of the City’s current summer exhibitions, revisiting Roman London for a contemporary audience through 31 August.",
+            why: "It offers a useful cultural detour close to the office area without requiring a cross-city journey.",
+            sources: [["City of London events", "https://www.cityoflondon.gov.uk/events"]]
           },
           {
-            section: "AI & markets",
-            headline: "Potentially begins life on AIM",
-            image: images.exchange,
-            brief: "Potentially AI marked its admission to London’s junior market after a £10m reverse takeover, pitching one interface for a broad range of AI models.",
-            why: "A London listing creates a public benchmark for the value investors place on model-aggregation businesses.",
-            sources: [["London Stock Exchange", "https://www.londonstockexchange.com/discover/news-and-insights/potentially-ai-plc-welcomed-london-stock-exchange-market-close-ceremony-following-aim-admission-and-ps10-million-reverse-takeover"]]
+            id: "2026-07-23-highgate-guided-walks",
+            section: "Plan ahead",
+            headline: "Highgate Wood keeps summer walks local",
+            location: "Near NW3",
+            action: "Participate",
+            image: images.heath,
+            brief: "The City’s guided-walk programme at Highgate Wood continues through 9 September, giving north London residents an easy nature option to place into a future weekend.",
+            why: "It is a low-effort local plan that can be booked into the diary before a free weekend disappears into errands.",
+            sources: [["City of London events", "https://www.cityoflondon.gov.uk/events"]]
           }
         ]
       }
@@ -599,18 +818,53 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
     })[char]);
 
+    function renderMorning(morning) {
+      if (!morning) return "";
+
+      const facts = [morning.mode, morning.temperature, morning.rain, morning.pollen]
+        .map(fact => `<div class="morning-fact">${escapeHtml(fact)}</div>`)
+        .join("");
+      const transit = morning.transit.map(([line, status, tone]) => `
+        <div class="morning-transit">
+          <span>${escapeHtml(line)}</span>
+          <span class="service-${escapeHtml(tone)}">${escapeHtml(status)}</span>
+        </div>
+      `).join("");
+      const sources = morning.sources.map(([name, url]) =>
+        `<a class="morning-link" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a>`
+      ).join("");
+
+      return `
+        <aside class="morning" aria-label="Your morning at a glance">
+          <h2 class="morning-title">Your morning</h2>
+          <div class="morning-facts">${facts}</div>
+          <div class="morning-network">
+            ${transit}
+            <div class="morning-sources">${sources}</div>
+          </div>
+        </aside>
+      `;
+    }
+
     function renderStory(story, index) {
       const sources = story.sources.map(([name, url]) =>
         `<a class="source-link" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a>`
       ).join("");
+      const action = story.action
+        ? `<span class="action-label">${escapeHtml(story.action)}</span>`
+        : "";
 
       return `
-        <article class="story">
+        <article class="story" data-story-id="${escapeHtml(story.id)}">
           <div class="story-copy">
             <header class="story-heading">
               <span class="story-index">${String(index + 1).padStart(2, "0")}</span>
               <span class="section-label">${escapeHtml(story.section)}</span>
               <h2>${escapeHtml(story.headline)}</h2>
+              <div class="story-meta">
+                <span class="story-location">${escapeHtml(story.location)}</span>
+                ${action}
+              </div>
             </header>
             <div class="story-body">
               <p><strong>Executive brief:</strong> ${escapeHtml(story.brief)}</p>
@@ -628,9 +882,26 @@
 
     Object.entries(issues).forEach(([day, issue]) => {
       const panel = document.getElementById(day);
-      panel.innerHTML = issue.stories.map(renderStory).join("") +
+      panel.innerHTML = renderMorning(issue.morning) +
+        issue.stories.map(renderStory).join("") +
         `<footer class="issue-footer">${escapeHtml(issue.footer)}</footer>`;
     });
+
+    function assertNoAdjacentRepeats() {
+      const order = ["today", "yesterday", "day-before"];
+      order.slice(0, -1).forEach((day, index) => {
+        const currentIds = new Set(issues[day].stories.map(story => story.id));
+        const previousDay = order[index + 1];
+        const repeated = issues[previousDay].stories
+          .filter(story => currentIds.has(story.id))
+          .map(story => story.id);
+        if (repeated.length) {
+          throw new Error(`Repeated story IDs across ${day} and ${previousDay}: ${repeated.join(", ")}`);
+        }
+      });
+    }
+
+    assertNoAdjacentRepeats();
 
     const tabs = [...document.querySelectorAll(".date-tab")];
     const panels = [...document.querySelectorAll(".briefing")];
