@@ -555,9 +555,9 @@
   <div class="shell">
     <header class="masthead">
       <p class="brand">BRIAN DAILY</p>
-      <p class="issue-line" id="issue-line">London <span class="dot">•</span> Sunday 26 July 2026</p>
+      <p class="issue-line" id="issue-line">London <span class="dot">•</span> Monday 27 July 2026</p>
       <nav class="date-nav" aria-label="Choose briefing date" role="tablist">
-        <button class="date-tab" id="tab-today" role="tab" aria-controls="today" aria-selected="true" data-day="today">Today 26 July</button>
+        <button class="date-tab" id="tab-today" role="tab" aria-controls="today" aria-selected="true" data-day="today">Today 27 July</button>
         <button class="date-tab" id="tab-yesterday" role="tab" aria-controls="yesterday" aria-selected="false" data-day="yesterday">Yesterday</button>
         <button class="date-tab" id="tab-day-before" role="tab" aria-controls="day-before" aria-selected="false" data-day="day-before">Day Before</button>
       </nav>
@@ -683,11 +683,120 @@
         src: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=86",
         alt: "A wooded landscape fading into dusk",
         credit: "Photo: Nathan Dumlao / Unsplash"
+      },
+      healthWalk: {
+        src: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1400&q=86",
+        alt: "Walkers following a green trail through summer woodland",
+        credit: "Photo: Holly Mandarich / Unsplash"
+      },
+      fleetStreet: {
+        src: "https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=1400&q=86",
+        alt: "Historic and modern buildings in the City of London",
+        credit: "Photo: Giammarco Boscaro / Unsplash"
+      },
+      aiJobs: {
+        src: "https://www.london.gov.uk/sites/default/files/styles/hero_image_sm/public/website_tile-mqt_cityhall_0057_0.jpg.webp?itok=7FvpFNb2",
+        alt: "A London Assembly meeting inside City Hall",
+        credit: "Photo: London City Hall"
+      },
+      airwayMap: {
+        src: "https://www.qmul.ac.uk/media/qmul/media/news/items/se/2026/3d-nanoscale-maps-large.png",
+        alt: "A 3D nanoscale reconstruction of human airway cells",
+        credit: "Image: Queen Mary University of London"
+      },
+      kenwoodPirates: {
+        src: "https://www.english-heritage.org.uk/siteassets/home/visit/whats-on-202627/london/kenwood/poster-ratio-1-1-with-title-1.png",
+        alt: "Pirates of Penzance outdoor theatre poster",
+        credit: "Image: English Heritage"
       }
     };
 
     const issues = {
       today: {
+        label: "London • Monday 27 July 2026",
+        footer: "Monday 27 July 2026",
+        morning: {
+          mode: "Nearby POI",
+          modeUrl: "poi/",
+          temperature: "25° / 17°",
+          weatherUrl: "https://weather.metoffice.gov.uk/forecast/gcpvj0v07",
+          rain: "Dry all day · <5%",
+          pollen: "High pollen",
+          transit: [
+            ["Northern", "Good service", "good", "https://tfl.gov.uk/tube-dlr-overground/status/"],
+            ["Overground", "Good service", "good", "https://tfl.gov.uk/tube-dlr-overground/status/"]
+          ]
+        },
+        stories: [
+          {
+            id: "2026-07-27-heath-health-walks",
+            section: "Near home",
+            headline: "Two Heath walks leave at ten",
+            location: "Near NW3",
+            action: "Walk",
+            image: images.healthWalk,
+            brief: "Heath Hands’ free Monday health walks set off at 10am today. A gentler one-hour route meets at Parliament Hill Café; the longer route meets opposite Hampstead Heath Overground, explores more of the Heath on uneven paths and usually finishes around noon.",
+            why: "This is the most useful verified Heath option for today: no booking, two effort levels and enough time to choose a route before the volunteer leaders leave promptly.",
+            sources: [
+              ["Heath Hands walking guide", "https://www.heath-hands.org.uk/walkinghampsteadheath"]
+            ]
+          },
+          {
+            id: "2026-07-27-fleet-street-consultation",
+            section: "Near work",
+            headline: "Fleet Street’s redesign closes for comment",
+            location: "Near EC2N",
+            action: "Participate",
+            actionUrl: "https://transformingfleetstreet.commonplace.is/",
+            image: images.fleetStreet,
+            brief: "The City of London’s public consultation on Fleet Street closes today. One design option gives substantially more room to walking, wheeling, cycling, planting and seating while changing through traffic; the second makes more incremental improvements and retains all through traffic.",
+            why: "Workers and visitors have a final chance to shape a major Square Mile route before the City chooses which design to take forward.",
+            sources: [
+              ["City of London consultation", "https://www.cityoflondon.gov.uk/services/streets/projects-and-proposals/fleet-street-area-programme/transforming-fleet-street"]
+            ]
+          },
+          {
+            id: "2026-07-27-london-ai-jobs-report",
+            section: "London AI",
+            headline: "City Hall turns AI anxiety into three moves",
+            location: "Across London",
+            image: images.aiJobs,
+            brief: "London’s AI and Jobs Taskforce has published its recommendations after gathering 1,337 public responses. It asks City Hall to act early with better labour-market intelligence, shape adoption with employers, workers, educators and unions, and create routes into good work that value judgement, communication and creativity.",
+            why: "This is a London story because a City Hall taskforce is converting evidence from Londoners into a capital-specific workforce agenda that will inform the Mayor’s next policy decisions.",
+            sources: [
+              ["Talk London", "https://www.london.gov.uk/talk-london/topics/skills-and-education/artificial-intelligence-london/updates/1266"]
+            ]
+          },
+          {
+            id: "2026-07-27-qmul-airway-cell-maps",
+            section: "London technology",
+            headline: "London team maps lung defence cell by cell",
+            location: "London-based",
+            image: images.airwayMap,
+            brief: "Queen Mary University of London researchers and collaborators have produced the first complete 3D nanoscale maps of human airway epithelium. They combined volume electron microscopy, super-resolution light microscopy, AI segmentation and CRISPR methods to connect whole-cell architecture with molecular function.",
+            why: "The openly available maps create a healthy-cell reference for finding the structural changes behind asthma, COPD and other respiratory disease—and a reusable platform for future computational biology.",
+            sources: [
+              ["Queen Mary University of London", "https://www.qmul.ac.uk/news/latest-news/2026/science-and-engineering/se/scientists-create-the-first-3d-nanoscale-maps-of-human-airway-epithelium-revealing-the-hidden-architecture-of-lung-defence-cells-.html"]
+            ]
+          },
+          {
+            id: "2026-07-27-kenwood-pirates-of-penzance",
+            section: "Plan ahead",
+            headline: "Pirates sail into Kenwood next week",
+            location: "Near NW3",
+            action: "Book",
+            actionUrl: "https://www.english-heritage.org.uk/visit/whats-on/kenwood-pirates-of-penzance-wed-5-aug//#BuyTickets",
+            image: images.kenwoodPirates,
+            brief: "Illyria brings The Pirates of Penzance to Kenwood for an outdoor performance on Wednesday 5 August. Doors open at 6pm, the show runs 7–9pm with an interval, and current tickets are £20 for adults and £10 for children aged 5–17.",
+            why: "The finite ticketed performance is a distinctive night on the edge of the Heath, and booking now removes the risk from waiting until next week.",
+            sources: [
+              ["English Heritage", "https://www.english-heritage.org.uk/visit/whats-on/kenwood-pirates-of-penzance-wed-5-aug/"],
+              ["Heath Hands listing", "https://www.heath-hands.org.uk/whatson"]
+            ]
+          }
+        ]
+      },
+      yesterday: {
         label: "London • Sunday 26 July 2026",
         footer: "Sunday 26 July 2026",
         morning: {
@@ -772,7 +881,7 @@
           }
         ]
       },
-      yesterday: {
+      "day-before": {
         label: "London • Saturday 25 July 2026",
         footer: "Saturday 25 July 2026",
         morning: {
@@ -855,81 +964,6 @@
             sources: [
               ["Electric Summer", "https://electricsummer.com/"],
               ["Getting there", "https://electricsummer.com/getting-here/"]
-            ]
-          }
-        ]
-      },
-      "day-before": {
-        label: "London • Friday 24 July 2026",
-        footer: "Friday 24 July 2026",
-        stories: [
-          {
-            id: "2026-07-24-hampstead-weekend-guide",
-            section: "Near you",
-            headline: "Your Hampstead weekend, edited",
-            location: "Near NW3",
-            action: "Walk",
-            image: images.heath,
-            brief: "Stay local on Saturday for the Heath Info Hut open day, Kenwood Dairy’s nature centre and a free wildlife drop-in. On Sunday, KIX Jazz Orchestra plays Parliament Hill Bandstand from 3–5pm — free, with no booking.",
-            why: "All four picks sit on or beside Hampstead Heath, making a genuinely low-friction weekend around NW3 2RU.",
-            sources: [
-              ["Heath Hands", "https://www.heath-hands.org.uk/whatson"],
-              ["City of London", "https://www.cityoflondon.gov.uk/events/parliament-hill-summer-concerts"]
-            ]
-          },
-          {
-            id: "2026-07-24-battersea-art-mini-golf",
-            section: "Culture",
-            headline: "Art meets play at Battersea",
-            location: "Across London",
-            action: "Book",
-            actionUrl: "https://bac.org.uk/whats-on/the-art-of-mini-golf/",
-            image: images.golf,
-            brief: "The Art of Mini Golf turns nine artist-designed holes into a playable exhibition at Battersea Arts Centre. The women-led line-up includes Miranda July, Danielle Brathwaite-Shirley and Soda Jerk; newly extended dates now run to 9 August.",
-            why: "It is a rare London show where the audience physically activates the art — and pay-what-you-can tickets keep it unusually accessible.",
-            sources: [
-              ["Battersea Arts Centre", "https://bac.org.uk/whats-on/the-art-of-mini-golf/"],
-              ["Wallpaper*", "https://www.wallpaper.com/art/in-london-play-mini-golf-designed-by-miranda-july-and-danielle-brathwaite-shirley"]
-            ]
-          },
-          {
-            id: "2026-07-24-city-hall-ai-workforce",
-            section: "AI & work",
-            headline: "City Hall maps London’s AI exposure",
-            location: "Across London",
-            image: images.cityHall,
-            brief: "City Hall has commissioned fresh research into how AI could reshape jobs and skills across the capital. It follows a £12m, three-year programme offering London SMEs readiness assessments, mentoring and practical adoption support.",
-            why: "The question is shifting from whether London adopts AI to who benefits, which roles change first and how smaller firms close the capability gap.",
-            sources: [
-              ["Talk London", "https://www.london.gov.uk/talk-london/topics/skills-and-education/artificial-intelligence-london/updates/1266"],
-              ["Mayor of London", "https://www.london.gov.uk/mayor-unveils-ps12m-ai-support-package-help-londons-small-businesses-boost-productivity-and-growth"],
-              ["UK AI adoption research", "https://www.gov.uk/government/publications/ai-adoption-research"]
-            ]
-          },
-          {
-            id: "2026-07-24-samsung-london-unpacked",
-            section: "Technology",
-            headline: "Samsung unfolds its next chapter in London",
-            location: "Across London",
-            image: images.fold,
-            brief: "Samsung used a Thames-side Galaxy Unpacked to reveal the Z Fold 8, a larger Fold 8 Ultra and the Flip 8, alongside new wearables. Pre-orders are open ahead of an August on-sale date.",
-            why: "London hosting a global hardware launch underlines the capital’s pull as a stage for consumer technology — while wider foldables push the category toward a more mainstream shape.",
-            sources: [
-              ["T3 live report", "https://www.t3.com/live/news/samsung-unpacked-2026-z-fold-8-updates"],
-              ["Samsung Newsroom", "https://news.samsung.com/global/"]
-            ]
-          },
-          {
-            id: "2026-07-24-potentially-ai-aim-listing",
-            section: "Markets",
-            headline: "A London AI platform arrives on AIM",
-            location: "Near EC2N",
-            image: images.exchange,
-            brief: "London-headquartered Potentially AI has completed admission to AIM following a £10m reverse takeover. The company says its platform will aggregate access to more than 1,000 open-source and frontier AI models.",
-            why: "The listing gives public-market investors a new route into London’s AI infrastructure layer, while testing appetite for smaller UK technology flotations.",
-            sources: [
-              ["London Stock Exchange", "https://www.londonstockexchange.com/discover/news-and-insights/potentially-ai-plc-welcomed-london-stock-exchange-market-close-ceremony-following-aim-admission-and-ps10-million-reverse-takeover"],
-              ["Potentially", "https://potentially.com/"]
             ]
           }
         ]
